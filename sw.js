@@ -1,12 +1,12 @@
 /* 單機遊戲 SW：cache-first shell，完全離線 */
-var VERSION = "solo-v4";
+var VERSION = "solo-v5";
 var SHELL = [
-  "./", "./index.html", "./style.css?v=4", "./boot.js?v=4", "./app.js?v=4", "./main.js?v=4",
-  "./games/sudoku.js?v=4", "./games/g2048.js?v=4", "./games/minesweeper.js?v=4",
-  "./games/match3.js?v=4", "./games/solitaire.js?v=4", "./games/snake.js?v=4",
-  "./games/memory.js?v=4", "./games/puzzle.js?v=4",
-  "./games/connect4.js?v=4", "./games/sokoban.js?v=4", "./games/guess1a2b.js?v=4",
-  "./games/nonogram.js?v=4", "./games/linklink.js?v=4", "./games/breakout.js?v=4", "./games/stroop.js?v=4",
+  "./", "./index.html", "./style.css?v=5", "./boot.js?v=5", "./app.js?v=5", "./main.js?v=5",
+  "./games/sudoku.js?v=5", "./games/g2048.js?v=5", "./games/minesweeper.js?v=5",
+  "./games/match3.js?v=5", "./games/solitaire.js?v=5", "./games/snake.js?v=5",
+  "./games/memory.js?v=5", "./games/puzzle.js?v=5",
+  "./games/connect4.js?v=5", "./games/sokoban.js?v=5", "./games/guess1a2b.js?v=5",
+  "./games/nonogram.js?v=5", "./games/linklink.js?v=5", "./games/breakout.js?v=5", "./games/stroop.js?v=5",
   "./icon.svg", "./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"
 ];
 self.addEventListener("install", function (e) {
