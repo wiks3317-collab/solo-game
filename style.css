@@ -174,3 +174,25 @@ main{flex:1;min-height:0;width:100%;padding:10px 14px calc(10px + env(safe-area-
   .game-card .g-desc{display:none}
   .game-card .g-icon{font-size:24px}
 }
+
+/* ===== 15 款：首頁 3 欄 x 5 列一螢幕 + 新遊戲棋盤高度縮放 ===== */
+.game-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:10px}
+.game-card{padding:10px;gap:2px}
+.game-card .g-icon{font-size:26px}
+.game-card .g-title{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-card .g-desc{font-size:11px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.game-card .g-best{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){
+  .game-card .g-desc{display:none}
+  .game-card .g-icon{font-size:28px}
+  .game-card .g-title{font-size:14px}
+}
+#gameHost .c4-wrap,#gameHost .sk-wrap,#gameHost .ab-wrap,#gameHost .ng-wrap,
+#gameHost .ll-wrap,#gameHost .bo-wrap,#gameHost .st-wrap{
+  height:100%;width:100%;max-width:560px;justify-content:flex-start;gap:8px;padding:0}
+#gameHost .c4-board{width:min(100%,420px,calc((100dvh - 320px)*7/6))!important}
+#gameHost .sk-board{width:min(100%,420px,calc(100dvh - 440px))!important}
+#gameHost .ng-board{width:min(100%,420px,calc(100dvh - 330px))!important}
+#gameHost .ll-board{width:min(100%,420px,calc((100dvh - 300px)*4/3))!important}
+#gameHost .bo-canvas{width:min(100%,420px,calc((100dvh - 290px)*3/4))!important;height:auto!important}
+#gameHost .ab-history{height:min(252px,calc(100dvh - 560px))!important;min-height:72px}

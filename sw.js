@@ -1,10 +1,12 @@
 /* 單機遊戲 SW：cache-first shell，完全離線 */
-var VERSION = "solo-v2";
+var VERSION = "solo-v3";
 var SHELL = [
-  "./", "./index.html", "./style.css?v=2", "./boot.js?v=2", "./app.js?v=2", "./main.js?v=2",
-  "./games/sudoku.js?v=2", "./games/g2048.js?v=2", "./games/minesweeper.js?v=2",
-  "./games/match3.js?v=2", "./games/solitaire.js?v=2", "./games/snake.js?v=2",
-  "./games/memory.js?v=2", "./games/puzzle.js?v=2",
+  "./", "./index.html", "./style.css?v=3", "./boot.js?v=3", "./app.js?v=3", "./main.js?v=3",
+  "./games/sudoku.js?v=3", "./games/g2048.js?v=3", "./games/minesweeper.js?v=3",
+  "./games/match3.js?v=3", "./games/solitaire.js?v=3", "./games/snake.js?v=3",
+  "./games/memory.js?v=3", "./games/puzzle.js?v=3",
+  "./games/connect4.js?v=3", "./games/sokoban.js?v=3", "./games/guess1a2b.js?v=3",
+  "./games/nonogram.js?v=3", "./games/linklink.js?v=3", "./games/breakout.js?v=3", "./games/stroop.js?v=3",
   "./icon.svg", "./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"
 ];
 self.addEventListener("install", function (e) {

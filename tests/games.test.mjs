@@ -130,3 +130,144 @@ test("貪吃蛇：移動、吃食、撞牆", () => {
   const next = snake.step(state, state.dir || "right");
   assert.ok(next && (next.snake || next.state));
 });
+
+const connect4 = require("../games/connect4.js");
+const sokoban = require("../games/sokoban.js");
+const guess1a2b = require("../games/guess1a2b.js");
+const nonogram = require("../games/nonogram.js");
+const linklink = require("../games/linklink.js");
+const breakout = require("../games/breakout.js");
+const stroop = require("../games/stroop.js");
+
+test("四子棋：勝負判定含斜線、落子", () => {
+  const b = connect4.createBoard();
+  assert.equal(b.length, 42);
+  // 斜線：(5,0)(4,1)(3,2)(2,3) index=row*7+col
+  [35, 29, 23, 17].forEach((i) => { b[i] = 1; });
+  const win = connect4.checkWin(b, 1);
+  assert.ok(win && win.length === 4);
+  assert.equal(connect4.checkWin(b, 2), null);
+  const b2 = connect4.createBoard();
+  assert.equal(connect4.dropPiece(b2, 3, 1), 5);
+  assert.equal(connect4.dropPiece(b2, 3, 2), 4);
+  assert.equal(connect4.dropPiece(b2, 9, 1), -1);
+});
+
+test("四子棋：AI 擋棋與取勝", () => {
+  // 玩家橫向三連底列 0,1,2，AI 應擋 3
+  for (const level of ["normal", "hard"]) {
+    const b = connect4.createBoard();
+    [35, 36, 37].forEach((i) => { b[i] = 1; });
+    b[41] = 2;
+    assert.equal(connect4.aiMove(b, 2, level), 3, level + " 應擋");
+  }
+  // AI 自己三連應取勝
+  const b = connect4.createBoard();
+  [38, 39, 40].forEach((i) => { b[i] = 2; });
+  b[35] = 1;
+  assert.ok([2, 6].includes(connect4.aiMove(b, 2, "normal")), "AI 應下獲勝欄");
+  assert.ok(connect4.validCols(b).length > 0);
+});
+
+test("推箱子：關卡、推箱、過關判定", () => {
+  assert.ok(sokoban.LEVELS.length >= 10);
+  sokoban.LEVELS.forEach((lv, i) => {
+    const s = sokoban.parseLevel(lv);
+    assert.equal(s.boxes.length, s.targets.length, "level " + (i + 1));
+    assert.ok(s.rows <= 9 && s.cols <= 10);
+  });
+  const s = sokoban.parseLevel(["#####", "#@$.#", "#####"].join("\n"));
+  const moved = sokoban.tryMove(s, "right");
+  assert.ok(moved && moved.pushed);
+  assert.equal(sokoban.isWin(moved), true);
+  assert.equal(sokoban.tryMove(s, "left"), null); // 撞牆
+  assert.equal(sokoban.isWin(s), false);
+});
+
+test("1A2B：判定與答案產生", () => {
+  assert.deepEqual(guess1a2b.judge("1234", "1243"), { a: 2, b: 2 });
+  assert.deepEqual(guess1a2b.judge("1234", "1234"), { a: 4, b: 0 });
+  assert.deepEqual(guess1a2b.judge("1234", "5678"), { a: 0, b: 0 });
+  assert.deepEqual(guess1a2b.judge("1234", "4321"), { a: 0, b: 4 });
+  for (let i = 0; i < 200; i++) {
+    const ans = guess1a2b.generateAnswer();
+    assert.equal(ans.length, 4);
+    assert.equal(new Set(ans).size, 4);
+    assert.ok(guess1a2b.isValidGuess(ans));
+  }
+  assert.equal(guess1a2b.isValidGuess("1123"), false);
+  assert.equal(guess1a2b.isValidGuess("123"), false);
+});
+
+test("數織：提示數字與完成判定", () => {
+  assert.deepEqual(nonogram.cluesFor("##.#."), [2, 1]);
+  assert.deepEqual(nonogram.cluesFor("....."), [0]);
+  assert.deepEqual(nonogram.cluesFor([1, 1, 1, 0, 1]), [3, 1]);
+  const grid = ["#.#", "###", "#.#"];
+  const clues = nonogram.computeClues(grid);
+  assert.deepEqual(clues.rows, [[1, 1], [3], [1, 1]]);
+  assert.deepEqual(clues.cols, [[3], [1], [3]]);
+  assert.equal(nonogram.isSolved(grid, grid), true);
+  assert.equal(nonogram.isSolved(["#.#", "###", "..."], grid), false);
+  for (const size of [5, 10]) {
+    assert.ok(nonogram.PUZZLES[size].length >= 6);
+    nonogram.PUZZLES[size].forEach((pz) => {
+      assert.equal(pz.length, size);
+      pz.forEach((row) => assert.equal(row.length, size));
+    });
+  }
+});
+
+test("連連看：直線/一折/兩折/不可連", () => {
+  // 4x4: 直線
+  let b = Array(16).fill(0); b[0] = 1; b[3] = 1;
+  assert.ok(linklink.findPath(b, 4, 4, 0, 3));
+  // 一折
+  b = Array(16).fill(0); b[0] = 1; b[15] = 1;
+  const p1 = linklink.findPath(b, 4, 4, 0, 15);
+  assert.ok(p1 && p1.length === 3);
+  // 兩折繞外圈：上排被擋
+  b = Array(16).fill(0); b[0] = 1; b[2] = 1; b[1] = 9; b[5] = 9; b[6] = 9;
+  const p2 = linklink.findPath(b, 4, 4, 0, 2);
+  assert.ok(p2 && p2.length === 4);
+  // 中心被圍不可連
+  b = Array(25).fill(9); b[12] = 1; b[0] = 1;
+  assert.equal(linklink.findPath(b, 5, 5, 12, 0), null);
+  // 不同圖案
+  b = Array(16).fill(0); b[0] = 1; b[3] = 2;
+  assert.equal(linklink.findPath(b, 4, 4, 0, 3), null);
+  const board = linklink.createBoard(6, 8, 12);
+  assert.equal(board.length, 48);
+  const counts = {};
+  board.forEach((v) => { if (v) counts[v] = (counts[v] || 0) + 1; });
+  assert.ok(Object.values(counts).every((n) => n % 2 === 0));
+  assert.ok(linklink.hasAnyMove(board, 6, 8));
+});
+
+test("打磚塊：磚塊與碰撞", () => {
+  const bricks = breakout.createBricks(5, 8);
+  assert.equal(bricks.length, 40);
+  assert.ok(bricks.every((x) => x.alive));
+  const brick = bricks[0];
+  const hitTop = breakout.collideBallBrick(
+    { x: brick.x + brick.w / 2, y: brick.y - 4, r: 6, vx: 0, vy: 200 }, brick);
+  assert.ok(hitTop.hit && hitTop.bounce === "y");
+  const miss = breakout.collideBallBrick({ x: 0, y: 470, r: 6, vx: 0, vy: 0 }, brick);
+  assert.equal(miss.hit, false);
+  const bounce = breakout.paddleBounce(
+    { x: 180, y: 440, r: 6, vx: 0, vy: 300 },
+    { x: 140, y: 450, w: 80, h: 10 });
+  assert.ok(Math.abs(bounce.vx) < 1 && bounce.vy < 0);
+});
+
+test("顏色判斷：出題不一致、選項含正解", () => {
+  for (let i = 0; i < 200; i++) {
+    const q = stroop.makeQuestion();
+    assert.notEqual(q.word, q.ink);
+    assert.equal(q.options.length, 4);
+    assert.equal(new Set(q.options).size, 4);
+    assert.ok(q.options.includes(q.ink));
+  }
+  assert.ok(stroop.scoreFor(5) > stroop.scoreFor(1));
+  assert.ok(stroop.COLORS.length >= 4);
+});

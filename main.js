@@ -19,7 +19,14 @@
     solitaire: ["best:solitaire"],
     snake: ["best:snake"],
     memory: ["best:memory-4", "best:memory-6"],
-    puzzle: ["best:puzzle-3", "best:puzzle-4"]
+    puzzle: ["best:puzzle-3", "best:puzzle-4"],
+    connect4: ["best:connect4-hard-wins"],
+    sokoban: ["best:sokoban-1", "best:sokoban-2", "best:sokoban-3"],
+    guess1a2b: ["best:guess1a2b"],
+    nonogram: ["best:nonogram-5", "best:nonogram-10"],
+    linklink: ["best:linklink"],
+    breakout: ["best:breakout"],
+    stroop: ["best:stroop"]
   };
 
   function bestText(id) {
