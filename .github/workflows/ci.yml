@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Unit tests
+        run: node --test tests/*.test.mjs
+      - name: JS syntax check
+        run: |
+          for f in *.js games/*.js; do node --check "$f"; done
+          echo "syntax ok"
+      - name: No inline script / onclick (CSP)
+        run: |
+          if grep -nE '<script(?![^>]*\bsrc=)' -P index.html; then echo "inline script found"; exit 1; fi
+          if grep -rn 'onclick=' index.html *.js games/*.js; then echo "inline onclick found"; exit 1; fi
+          echo "csp clean"
+      - name: Local links exist
+        run: |
+          python3 - <<'PY'
+          import re, os, sys
+          fail=False
+          html=open("index.html",encoding="utf-8").read()
+          for url in re.findall(r'(?:href|src)="([^"]+)"', html):
+              if re.match(r'^(https?:|data:|mailto:|#)', url): continue
+              path=url.split('?')[0].split('#')[0]
+              if path and not os.path.exists(path):
+                  print("missing:",url); fail=True
+          sys.exit(1 if fail else 0)
+          PY
