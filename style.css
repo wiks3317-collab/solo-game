@@ -23,7 +23,7 @@
 :root[data-style=retro][data-theme=dark]{--bg:#241a10;--panel:#322416;--text:#f3e2c7;--muted:#c0a075;--line:#54402a;--accent:#ed8936}
 
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;touch-action:manipulation}
 body{
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   background:var(--bg);color:var(--text);
