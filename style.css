@@ -1,0 +1,139 @@
+/* 單機遊戲大集合 — 六風格 × 淺/深，統一 token（比照其他站） */
+:root{
+  --radius-btn:8px;--radius-input:8px;--radius-card:12px;--radius-chip:6px;
+  --bg:#fafaf9;--panel:#ffffff;--text:#37352f;--muted:#787774;--line:#e7e5e0;
+  --accent:#2383e2;--accent-text:#ffffff;--danger:#e03e3e;--ok:#0f7b6c;
+  --shadow:0 2px 10px rgba(0,0,0,.06);
+}
+:root[data-theme=dark]{
+  --bg:#191919;--panel:#252525;--text:#e8e8e6;--muted:#9b9b97;--line:#373737;
+  --accent:#529cca;--shadow:0 2px 10px rgba(0,0,0,.35);
+}
+/* 六風格 token */
+:root[data-style=cute]{--radius-btn:999px;--radius-input:14px;--radius-card:24px;--radius-chip:999px;--bg:#fff7f3;--panel:#ffffff;--text:#59404f;--muted:#a17c90;--line:#f3d7e2;--accent:#e75480}
+:root[data-style=cute][data-theme=dark]{--bg:#2a1e26;--panel:#382834;--text:#f6e3ee;--muted:#c4a3b8;--line:#54384a;--accent:#ff8fb3}
+:root[data-style=tech]{--radius-btn:6px;--radius-input:6px;--radius-card:8px;--radius-chip:999px;--bg:#f4f6fb;--panel:#ffffff;--text:#16213a;--muted:#64748f;--line:#d5deef;--accent:#2563eb}
+:root[data-style=tech][data-theme=dark]{--bg:#0a0f1e;--panel:#111a30;--text:#dbeafe;--muted:#7d90b8;--line:#22345c;--accent:#38bdf8}
+:root[data-style=literary]{--radius-btn:999px;--radius-input:8px;--radius-card:14px;--radius-chip:999px;--bg:#fbf9f4;--panel:#ffffff;--text:#2b2620;--muted:#8a7f70;--line:#e6ddcf;--accent:#9a6b3f}
+:root[data-style=literary][data-theme=dark]{--bg:#1e1a15;--panel:#2a241c;--text:#efe6d8;--muted:#b3a48d;--line:#453a2c;--accent:#d2a35f}
+:root[data-style=industrial]{--radius-btn:32px;--radius-input:0;--radius-card:0;--radius-chip:0;--bg:#ececec;--panel:#f7f7f7;--text:#1c1c1c;--muted:#666;--line:#bdbdbd;--accent:#e8590c}
+:root[data-style=industrial][data-theme=dark]{--bg:#161616;--panel:#222;--text:#eee;--muted:#999;--line:#444;--accent:#ff922b}
+:root[data-style=minimal]{--radius-btn:8px;--radius-input:8px;--radius-card:12px;--radius-chip:6px}
+:root[data-style=retro]{--radius-btn:12px;--radius-input:12px;--radius-card:18px;--radius-chip:999px;--bg:#f6ecd9;--panel:#fffaf0;--text:#4a3421;--muted:#97795a;--line:#e0cda8;--accent:#c05621}
+:root[data-style=retro][data-theme=dark]{--bg:#241a10;--panel:#322416;--text:#f3e2c7;--muted:#c0a075;--line:#54402a;--accent:#ed8936}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button,input,select,textarea{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* 頂欄 */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);
+}
+.topbar h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{
+  width:44px;height:44px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius-btn);
+  background:var(--panel);color:var(--text);font-size:19px;cursor:pointer;
+  display:grid;place-items:center;padding:0;
+}
+.style-wrap{position:relative}
+.style-menu{
+  position:absolute;right:0;top:calc(100% + 8px);z-index:50;min-width:150px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-card);
+  box-shadow:var(--shadow);padding:6px;display:grid;gap:2px;
+}
+.style-menu button{
+  border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer;
+  padding:10px 12px;border-radius:var(--radius-chip);font-size:15px;min-height:44px;
+}
+.style-menu button.on{background:var(--accent);color:var(--accent-text)}
+
+main{max-width:640px;margin:0 auto;padding:14px 14px 96px}
+.home-sub{color:var(--muted);margin:2px 2px 14px;font-size:14px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{
+  border:1px solid var(--line);border-radius:var(--radius-card);background:var(--panel);
+  box-shadow:var(--shadow);padding:18px 14px;cursor:pointer;text-align:left;color:var(--text);
+  display:grid;gap:6px;min-height:118px;align-content:start;
+}
+.game-card .g-icon{font-size:36px;line-height:1}
+.game-card .g-title{font-size:18px;font-weight:800}
+.game-card .g-desc{font-size:13px;color:var(--muted);line-height:1.45}
+.game-card .g-best{font-size:12px;color:var(--accent);font-weight:700}
+
+/* 遊戲共用元件 */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.btn{
+  border:1px solid var(--line);border-radius:var(--radius-btn);background:var(--panel);
+  color:var(--text);padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;
+}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+.btn-ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{
+  border:1px solid var(--line);border-radius:var(--radius-chip);background:var(--panel);
+  padding:6px 12px;font-size:13px;font-weight:700;
+}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius-btn);overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--text);padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+.seg button.on{background:var(--accent);color:var(--accent-text)}
+.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stat{
+  flex:1 1 0;min-width:76px;border:1px solid var(--line);border-radius:var(--radius-card);
+  background:var(--panel);padding:8px 10px;text-align:center;font-size:12px;color:var(--muted);
+}
+.stat b{display:block;font-size:19px;color:var(--text);line-height:1.25}
+.game-board{margin:0 auto;width:min(92vw,420px)}
+.msg{min-height:24px;text-align:center;font-weight:700;margin:10px 0}
+.msg.win{color:var(--ok)} .msg.lose{color:var(--danger)}
+
+/* 重新整理按鈕：六站統一 48x48 方形圓角 14px，右下角 */
+.pwa-reload-btn{
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
+  width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+  background:var(--panel);color:var(--accent);display:grid;place-items:center;padding:0;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;
+}
+.pwa-reload-btn svg{display:block}
+
+/* 啟動動畫 */
+#splash{
+  position:fixed;inset:0;z-index:100;background:var(--bg);
+  display:grid;place-items:center;align-content:center;gap:14px;
+  transition:opacity .35s ease;
+}
+#splash.splash-out{opacity:0;pointer-events:none}
+.splash-logo{width:112px;height:112px;animation:splash-pop 1.15s cubic-bezier(.2,1.4,.4,1) both}
+.splash-ring{
+  position:absolute;width:112px;height:112px;border-radius:28px;
+  border:3px solid var(--accent);opacity:0;animation:splash-ring 1.15s ease-out both;
+}
+.splash-name{font-size:24px;font-weight:800;letter-spacing:.12em;animation:splash-fade 1.15s ease both}
+@keyframes splash-pop{
+  0%{transform:scale(.55) rotate(-6deg);opacity:0}
+  45%{transform:scale(1.12) rotate(2deg);opacity:1}
+  70%{transform:scale(.97)}
+  100%{transform:scale(1)}
+}
+@keyframes splash-ring{
+  0%{transform:scale(.7);opacity:.55}
+  100%{transform:scale(1.55);opacity:0}
+}
+@keyframes splash-fade{
+  0%,35%{opacity:0;transform:translateY(10px)}
+  100%{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .splash-logo,.splash-ring,.splash-name{animation:none}
+}
+.style-menu[hidden]{display:none}
+[hidden]{display:none!important}
