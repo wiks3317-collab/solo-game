@@ -137,3 +137,40 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 96px}
 }
 .style-menu[hidden]{display:none}
 [hidden]{display:none!important}
+
+/* ===== 一螢幕版面：鎖捲動，棋盤依可用高度縮放 ===== */
+html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column}
+.topbar{flex:none;padding:8px 14px}
+main{flex:1;min-height:0;width:100%;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#homeView{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.home-sub{margin:0 2px 10px}
+.game-grid{flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+.game-card{min-height:0;padding:12px;gap:3px;overflow:hidden;align-content:center}
+.game-card .g-icon{font-size:30px}
+.game-card .g-desc{font-size:12px}
+#gameView{height:100%;overflow:hidden}
+#gameHost{height:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden;touch-action:manipulation}
+#gameHost>*{flex:none;max-width:100%}
+#gameHost .toolbar,#gameHost .stat-row{margin:0}
+#gameHost .msg{margin:0;min-height:22px}
+#gameHost .btn{padding:8px 12px;font-size:14px}
+#gameHost .seg button{padding:8px 12px}
+#gameHost .stat{padding:6px 8px}
+#gameHost .stat b{font-size:17px}
+#gameHost .sudoku-wrap,#gameHost .g2048-wrap,#gameHost .mem-wrap,#gameHost .puz-wrap,#gameHost .snk-wrap,#gameHost .sol-wrap{
+  height:100%;width:100%;max-width:560px;justify-content:flex-start;gap:8px;padding:0}
+#gameHost .sudoku-board{width:min(100%,420px,calc(100dvh - 410px))!important}
+#gameHost .sudoku-pad{width:min(100%,420px,calc(100dvh - 410px))}
+#gameHost .sudoku-pad .btn{min-height:44px;padding:8px 0}
+#gameHost .g2048-board{width:min(100%,420px,calc(100dvh - 270px))!important}
+#gameHost .mem-board,#gameHost .puz-board{width:min(100%,420px,calc(100dvh - 250px))!important;aspect-ratio:1}
+#gameHost .match3-board{width:min(100%,420px,calc(100dvh - 260px))!important;margin:0 auto!important}
+#gameHost .mines-board{margin:0 auto!important}
+#gameHost .snk-canvas{width:min(360px,100%,calc(100dvh - 380px))!important;height:auto!important;aspect-ratio:1}
+#gameHost .sol-wrap .game-board{width:min(100%,460px)}
+#gameHost .sol-col{min-height:0}
+@media (max-height:700px){
+  .game-card .g-desc{display:none}
+  .game-card .g-icon{font-size:24px}
+}

@@ -228,7 +228,7 @@
     toolbar.appendChild(restartBtn);
 
     refs.msg = make('div', 'msg', '');
-    refs.board = make('div', 'game-board');
+    refs.board = make('div', 'game-board mines-board');
     refs.board.style.display = 'grid';
     refs.board.style.gap = '2px';
     refs.board.style.margin = '8px auto';
@@ -276,7 +276,7 @@
       var cols = state.cols, rows = state.rows;
       // 寬度同時受螢幕寬與可用高度限制，確保一螢幕不捲動
       var maxW = Math.min(420, Math.floor(500 * cols / rows));
-      refs.board.style.width = 'min(92vw,' + maxW + 'px)';
+      refs.board.style.width = 'min(92vw,' + maxW + 'px,calc((100dvh - 340px) * ' + cols + ' / ' + rows + '))';
       refs.board.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
       var fontSize = cols <= 9 ? 20 : cols <= 12 ? 16 : 12;
       var mineSet = state.mineList ? new Set(state.mineList) : new Set();

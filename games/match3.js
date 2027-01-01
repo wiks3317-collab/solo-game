@@ -182,7 +182,7 @@
     toolbar.appendChild(restartBtn);
 
     var msg = make('div', 'msg', '');
-    var boardEl = make('div', 'game-board');
+    var boardEl = make('div', 'game-board match3-board');
     boardEl.style.display = 'grid';
     boardEl.style.gridTemplateColumns = 'repeat(' + SIZE + ',1fr)';
     boardEl.style.gap = '3px';

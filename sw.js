@@ -1,10 +1,10 @@
 /* 單機遊戲 SW：cache-first shell，完全離線 */
-var VERSION = "solo-v1";
+var VERSION = "solo-v2";
 var SHELL = [
-  "./", "./index.html", "./style.css?v=1", "./boot.js?v=1", "./app.js?v=1", "./main.js?v=1",
-  "./games/sudoku.js?v=1", "./games/g2048.js?v=1", "./games/minesweeper.js?v=1",
-  "./games/match3.js?v=1", "./games/solitaire.js?v=1", "./games/snake.js?v=1",
-  "./games/memory.js?v=1", "./games/puzzle.js?v=1",
+  "./", "./index.html", "./style.css?v=2", "./boot.js?v=2", "./app.js?v=2", "./main.js?v=2",
+  "./games/sudoku.js?v=2", "./games/g2048.js?v=2", "./games/minesweeper.js?v=2",
+  "./games/match3.js?v=2", "./games/solitaire.js?v=2", "./games/snake.js?v=2",
+  "./games/memory.js?v=2", "./games/puzzle.js?v=2",
   "./icon.svg", "./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"
 ];
 self.addEventListener("install", function (e) {
