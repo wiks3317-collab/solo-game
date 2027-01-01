@@ -28,7 +28,8 @@ body{
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   background:var(--bg);color:var(--text);
   min-height:100dvh;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  /* 頂部安全區改由 .topbar 的 padding-top 處理（sticky top:0 會蓋過 body 的 padding-top） */
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 button,input,select,textarea{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -36,7 +37,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 /* 頂欄 */
 .topbar{
   position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
-  padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--bg);border-bottom:1px solid var(--line);
 }
 .topbar h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{display:flex;gap:8px;align-items:center}
@@ -141,7 +142,7 @@ main{max-width:640px;margin:0 auto;padding:14px 14px 96px}
 /* ===== 一螢幕版面：鎖捲動，棋盤依可用高度縮放 ===== */
 html,body{height:100dvh;overflow:hidden;overscroll-behavior:none}
 body{display:flex;flex-direction:column}
-.topbar{flex:none;padding:8px 14px}
+.topbar{flex:none;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
 main{flex:1;min-height:0;width:100%;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #homeView{height:100%;display:flex;flex-direction:column;overflow:hidden}
 .home-sub{margin:0 2px 10px}
