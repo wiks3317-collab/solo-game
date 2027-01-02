@@ -197,3 +197,20 @@ main{flex:1;min-height:0;width:100%;padding:10px 14px calc(10px + env(safe-area-
 #gameHost .ll-board{width:min(100%,420px,calc((100dvh - 300px)*4/3))!important}
 #gameHost .bo-canvas{width:min(100%,420px,calc((100dvh - 290px)*3/4))!important;height:auto!important}
 #gameHost .ab-history{height:min(252px,calc(100dvh - 560px))!important;min-height:72px}
+
+/* ===== 間距標準統一 v7（append 統一標準層）=====
+   小控制項排除：棋盤格／棋子／畫布內格（各遊戲注入樣式自管）、.chip、
+   緊湊 .stat、style-menu 小間距、次要小按鈕（如推箱子訊息內 .btn）維持原尺寸，
+   故不以通用 button 選擇器強制高度，避免撐高棋盤格。 */
+:root{--space-page:14px;--space-card:16px;--space-section:14px;--space-gap:8px;--space-gap-lg:12px;--btn-h:44px;--btn-h-sm:38px;--input-h:44px}
+main{margin-inline:auto;padding-inline:var(--space-page);text-align:left}
+.topbar{padding-inline:var(--space-page);gap:var(--space-gap-lg)}
+.top-actions{gap:var(--space-gap)}
+.home-sub{margin-bottom:var(--space-section);text-align:left}
+.game-grid{gap:var(--space-gap-lg)}
+.game-card{padding:var(--space-card);text-align:left}
+.toolbar,.stat-row{gap:var(--space-gap)}
+.btn,.seg button,.style-menu button{min-height:var(--btn-h)}
+.icon-btn{width:var(--btn-h);height:var(--btn-h);min-height:var(--btn-h)}
+input,select,textarea{min-height:var(--input-h)}
+@media (max-width:480px){.game-card .g-title{font-size:13px}}

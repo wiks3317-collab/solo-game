@@ -1,12 +1,12 @@
 /* 單機遊戲 SW：cache-first shell，完全離線 */
-var VERSION = "solo-v6";
+var VERSION = "solo-v7";
 var SHELL = [
-  "./", "./index.html", "./style.css?v=6", "./boot.js?v=6", "./app.js?v=6", "./main.js?v=6",
-  "./games/sudoku.js?v=6", "./games/g2048.js?v=6", "./games/minesweeper.js?v=6",
-  "./games/match3.js?v=6", "./games/solitaire.js?v=6", "./games/snake.js?v=6",
-  "./games/memory.js?v=6", "./games/puzzle.js?v=6",
-  "./games/connect4.js?v=6", "./games/sokoban.js?v=6", "./games/guess1a2b.js?v=6",
-  "./games/nonogram.js?v=6", "./games/linklink.js?v=6", "./games/breakout.js?v=6", "./games/stroop.js?v=6",
+  "./", "./index.html", "./style.css?v=7", "./boot.js?v=7", "./app.js?v=7", "./main.js?v=7",
+  "./games/sudoku.js?v=7", "./games/g2048.js?v=7", "./games/minesweeper.js?v=7",
+  "./games/match3.js?v=7", "./games/solitaire.js?v=7", "./games/snake.js?v=7",
+  "./games/memory.js?v=7", "./games/puzzle.js?v=7",
+  "./games/connect4.js?v=7", "./games/sokoban.js?v=7", "./games/guess1a2b.js?v=7",
+  "./games/nonogram.js?v=7", "./games/linklink.js?v=7", "./games/breakout.js?v=7", "./games/stroop.js?v=7",
   "./icon.svg", "./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"
 ];
 self.addEventListener("install", function (e) {
